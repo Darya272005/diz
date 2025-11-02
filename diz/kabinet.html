@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMatch - Личный кабинет</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #8b5cf6;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f8fafc;
+            --gray: #6b7280;
+            --gray-light: #e5e7eb;
+            --shadow: 0 4px 12px rgba(0,0,0,0.05);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.1);
+            --gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            --gradient-secondary: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        /* Навигационная панель */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-link {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .notification-bell:hover {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .notification-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--danger);
+            color: white;
+            font-size: 12px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.05);
+            border-color: rgba(99, 102, 241, 0.2);
+        }
+
+        /* Основной контейнер */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 32px;
+        }
+
+        /* Боковая панель */
+        .sidebar {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            height: fit-content;
+            position: sticky;
+            top: 92px;
+        }
+
+        .user-card {
+            text-align: center;
+            padding-bottom: 28px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .user-avatar-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 auto 16px;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+        }
+
+        .user-info h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--dark);
+        }
+
+        .user-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .nav-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+            opacity: 0.1;
+        }
+
+        .nav-item:hover::before,
+        .nav-item.active::before {
+            width: 100%;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .nav-item.active {
+            background: rgba(99, 102, 241, 0.05);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Основной контент */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .welcome-banner {
+            background: var(--gradient);
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .welcome-banner h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-banner p {
+            font-size: 16px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Статистика */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .stat-card:nth-child(2)::before { background: var(--secondary); }
+        .stat-card:nth-child(3)::before { background: var(--accent); }
+        .stat-card:nth-child(4)::before { background: var(--primary-light); }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-card:nth-child(2) .stat-value {
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Секции контента */
+        .content-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        /* Прогресс бары */
+        .progress-item {
+            margin-bottom: 20px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--gray-light);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        /* Карточки курсов */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .course-image {
+            height: 160px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .course-content {
+            padding: 20px;
+        }
+
+        .course-category {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .course-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        /* Таблицы */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .data-table th, .data-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .data-table th {
+            font-weight: 600;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .data-table tr:hover {
+            background: rgba(99, 102, 241, 0.02);
+        }
+
+        /* Формы */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Кнопки */
+        .btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--gray-light);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray);
+            color: white;
+        }
+
+        /* Вкладки */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray-light);
+            margin-bottom: 24px;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .welcome-banner h1 {
+                font-size: 24px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+        }
+
+        /* Анимации */
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Индикатор загрузки */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* Уведомления */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 16px 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--secondary);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Дополнительные компоненты */
+        .file-upload {
+            border: 2px dashed var(--gray-light);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.02);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-primary {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--secondary);
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent);
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигационная панель -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🎯</span>
+                EduMatch
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#" class="nav-link">Главная</a>
+                <a href="#" class="nav-link">Каталог курсов</a>
+                <a href="#" class="nav-link">Сообщество</a>
+                <a href="#" class="nav-link">Помощь</a>
+            </div>
+            
+            <div class="user-menu">
+                <div class="notification-bell">
+                    <span>🔔</span>
+                    <div class="notification-count">3</div>
+                </div>
+                <div class="user-avatar">ИП</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Основной контейнер -->
+    <div class="dashboard-container">
+        <!-- Боковая панель -->
+        <aside class="sidebar">
+            <div class="user-card">
+                <div class="user-avatar-large">ИП</div>
+                <div class="user-info">
+                    <h2>Иван Петров</h2>
+                    <p>Frontend Developer</p>
+                    <div style="margin-top: 8px;">
+                        <span class="badge badge-primary">Премиум</span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="nav-items">
+                <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+                    <span class="nav-icon">📊</span>
+                    <span>Обзорная панель</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('profile')">
+                    <span class="nav-icon">👤</span>
+                    <span>Управление профилем</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('data')">
+                    <span class="nav-icon">🗃️</span>
+                    <span>Управление данными</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('services')">
+                    <span class="nav-icon">🛠️</span>
+                    <span>Взаимодействие с сервисом</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('courses')">
+                    <span class="nav-icon">📚</span>
+                    <span>Мои курсы</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('progress')">
+                    <span class="nav-icon">📈</span>
+                    <span>Прогресс обучения</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('recommendations')">
+                    <span class="nav-icon">🎯</span>
+                    <span>Рекомендации</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('settings')">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Настройки</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- Приветственный баннер -->
+            <section class="welcome-banner">
+                <h1>Добро пожаловать, Иван! 🎉</h1>
+                <p>Продолжайте свой путь в обучении. Сегодня отличный день для новых достижений!</p>
+            </section>
+
+            <!-- Статистика -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Активных курсов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">42%</div>
+                    <div class="stat-label">Общий прогресс</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">15</div>
+                    <div class="stat-label">Пройдено уроков</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Завершенных курса</div>
+                </div>
+            </div>
+
+            <!-- Обзорная панель -->
+            <section id="dashboard-section" class="content-section fade-in">
+                <div class="section-header">
+                    <h2 class="section-title">Недавняя активность</h2>
+                    <button class="btn btn-outline">Вся активность</button>
+                </div>
+                
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>Веб-разработка для начинающих</span>
+                        <span>65%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>JavaScript продвинутый уровень</span>
+                        <span>30%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%"></div>
+                    </div>
+                </div>
+                
+                <div class="section-header" style="margin-top: 32px;">
+                    <h2 class="section-title">Ближайшие события</h2>
+                </div>
+                
+                <div style="display: grid; gap: 16px;">
+                    <div style="display: flex; align-items: center; gap: 16px; padding: 16px; background: white; border-radius: 12px;">
+                        <div style="width: 48px; height: 48px; border-radius: 12px; background: var(--gradient); display: flex; align-items: center; justify-content: center; color: white;">📅</div>
+                        <div>
+                            <div style="font-weight: 600;">Вебинар по React Hooks</div>
+                            <div style="font-size: 14px; color: var(--gray);">Завтра, 15:00</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 16px; padding: 16px; background: white; border-radius: 12px;">
+                        <div style="width: 48px; height: 48px; border-radius: 12px; background: var(--gradient-secondary); display: flex; align-items: center; justify-content: center; color: white;">📝</div>
+                        <div>
+                            <div style="font-weight: 600;">Тестирование по JavaScript</div>
+                            <div style="font-size: 14px; color: var(--gray);">Через 3 дня</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Управление профилем -->
+            <section id="profile-section" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">Управление профилем</h2>
+                </div>
+                
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('profile-tab', 'personal')">Личные данные</div>
+                    <div class="tab" onclick="switchTab('profile-tab', 'professional')">Профессиональная информация</div>
+                    <div class="tab" onclick="switchTab('profile-tab', 'security')">Безопасность</div>
+                </div>
+                
+                <div id="personal" class="tab-content active">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Имя</label>
+                            <input type="text" class="form-input" value="Иван">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Фамилия</label>
+                            <input type="text" class="form-input" value="Петров">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" value="ivan.petrov@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Телефон</label>
+                        <input type="tel" class="form-input" value="+7 (900) 123-45-67">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">О себе</label>
+                        <textarea class="form-input" rows="4">Frontend разработчик с 3-летним опытом. Специализируюсь на React и TypeScript.</textarea>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="showNotification('Личные данные обновлены')">Сохранить изменения</button>
+                </div>
+                
+                <div id="professional" class="tab-content">
+                    <div class="form-group">
+                        <label class="form-label">Должность</label>
+                        <input type="text" class="form-input" value="Frontend Developer">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Компания</label>
+                        <input type="text" class="form-input" value="Tech Solutions Inc.">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Опыт работы (лет)</label>
+                        <input type="number" class="form-input" value="3">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Навыки</label>
+                        <input type="text" class="form-input" value="JavaScript, React, TypeScript, HTML, CSS">
+                        <div style="font-size: 12px; color: var(--gray); margin-top: 4px;">Перечислите навыки через запятую</div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="showNotification('Профессиональная информация обновлена')">Сохранить изменения</button>
+                </div>
+                
+                <div id="security" class="tab-content">
+                    <div class="form-group">
+                        <label class="form-label">Текущий пароль</label>
+                        <input type="password" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Новый пароль</label>
+                        <input type="password" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Подтвердите новый пароль</label>
+                        <input type="password" class="form-input">
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="showNotification('Пароль успешно изменен')">Изменить пароль</button>
+                </div>
+            </section>
+
+            <!-- Управление данными -->
+            <section id="data-section" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">Управление данными</h2>
+                </div>
+                
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('data-tab', 'backup')">Резервные копии</div>
+                    <div class="tab" onclick="switchTab('data-tab', 'export')">Экспорт данных</div>
+                    <div class="tab" onclick="switchTab('data-tab', 'privacy')">Конфиденциальность</div>
+                </div>
+                
+                <div id="backup" class="tab-content active">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="service-card">
+                            <div class="service-icon">📦</div>
+                            <h3 style="margin-bottom: 8px;">Автоматическое резервное копирование</h3>
+                            <p style="color: var(--gray); margin-bottom: 16px;">Последнее резервное копирование: 2 часа назад</p>
+                            <button class="btn btn-outline">Создать резервную копию</button>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="service-icon">🔄</div>
+                            <h3 style="margin-bottom: 8px;">Восстановление данных</h3>
+                            <p style="color: var(--gray); margin-bottom: 16px;">Доступно 3 резервные копии</p>
+                            <button class="btn btn-outline">Восстановить данные</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="export" class="tab-content">
+                    <div class="service-card">
+                        <div class="service-icon">📤</div>
+                        <h3 style="margin-bottom: 16px;">Экспорт данных профиля</h3>
+                        <p style="color: var(--gray); margin-bottom: 20px;">Вы можете экспортировать все свои данные в формате JSON или CSV.</p>
+                        
+                        <div style="display: flex; gap: 12px;">
+                            <button class="btn btn-primary">Экспорт в JSON</button>
+                            <button class="btn btn-outline">Экспорт в CSV</button>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card" style="margin-top: 20px;">
+                        <div class="service-icon">📊</div>
+                        <h3 style="margin-bottom: 16px;">Экспорт прогресса обучения</h3>
+                        <p style="color: var(--gray); margin-bottom: 20px;">Экспортируйте историю вашего обучения, завершенные курсы и достижения.</p>
+                        
+                        <button class="btn btn-outline">Экспорт прогресса</button>
+                    </div>
+                </div>
+                
+                <div id="privacy" class="tab-content">
+                    <div class="service-card">
+                        <h3 style="margin-bottom: 16px;">Настройки конфиденциальности</h3>
+                        
+                        <div style="display: flex; justify-content: between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--gray-light);">
+                            <div>
+                                <div style="font-weight: 600;">Публичный профиль</div>
+                                <div style="color: var(--gray); font-size: 14px;">Разрешить другим пользователям просматривать ваш профиль</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--gray-light);">
+                            <div>
+                                <div style="font-weight: 600;">Отображение прогресса</div>
+                                <div style="color: var(--gray); font-size: 14px;">Показывать другим ваш прогресс в обучении</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: between; align-items: center; padding: 16px 0;">
+                            <div>
+                                <div style="font-weight: 600;">Рекомендации на основе активности</div>
+                                <div style="color: var(--gray); font-size: 14px;">Использовать данные об активности для персонализации рекомендаций</div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card" style="margin-top: 20px; background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.2);">
+                        <h3 style="margin-bottom: 16px; color: var(--danger);">Удаление аккаунта</h3>
+                        <p style="color: var(--gray); margin-bottom: 20px;">Удаление вашего аккаунта приведет к безвозвратной потере всех данных. Это действие нельзя отменить.</p>
+                        <button class="btn btn-secondary" style="background: rgba(239, 68, 68, 0.1); color: var(--danger);">Удалить аккаунт</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Взаимодействие с сервисом -->
+            <section id="services-section" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">Взаимодействие с сервисом</h2>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                    <div class="service-card">
+                        <div class="service-icon">💬</div>
+                        <h3 style="margin-bottom: 8px;">Чат с поддержкой</h3>
+                        <p style="color: var(--gray); margin-bottom: 16px;">Получите помощь от нашей службы поддержки в реальном времени</p>
+                        <button class="btn btn-primary">Начать чат</button>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">📋</div>
+                        <h3 style="margin-bottom: 8px;">Мои тикеты</h3>
+                        <p style="color: var(--gray); margin-bottom: 16px;">Просмотр и управление вашими обращениями в службу поддержки</p>
+                        <button class="btn btn-outline">Открыть тикеты</button>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">📖</div>
+                        <h3 style="margin-bottom: 8px;">База знаний</h3>
+                        <p style="color: var(--gray); margin-bottom: 16px;">Найдите ответы на часто задаваемые вопросы и руководства</p>
+                        <button class="btn btn-outline">Открыть базу знаний</button>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">👥</div>
+                        <h3 style="margin-bottom: 8px;">Сообщество</h3>
+                        <p style="color: var(--gray); margin-bottom: 16px;">Присоединяйтесь к обсуждениям с другими учащимися</p>
+                        <button class="btn btn-outline">Перейти к сообществу</button>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">📢</div>
+                        <h3 style="margin-bottom: 8px;">Обратная связь</h3>
+                        <p style="color: var(--gray); margin-bottom: 16px;">Поделитесь своими идеями по улучшению платформы</p>
+                        <button class="btn btn-outline">Оставить отзыв</button>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">🔔</div>
+                        <h3 style="margin-bottom: 8px;">Уведомления</h3>
+                        <p style="color: var(--gray); margin-bottom: 16px;">Управление настройками уведомлений и рассылок</p>
+                        <button class="btn btn-outline">Настроить уведомления</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Мои курсы -->
+            <section id="courses-section" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">Мои курсы</h2>
+                    <button class="btn btn-primary">Добавить курс</button>
+                </div>
+                
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-image">🎨 Веб-разработка</div>
+                        <div class="course-content">
+                            <span class="course-category">Программирование</span>
+                            <h3 class="course-title">Веб-разработка для начинающих</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 14px; color: var(--gray);">65% завершено</p>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-image">⚛️ React</div>
+                        <div class="course-content">
+                            <span class="course-category">Frontend</span>
+                            <h3 class="course-title">React с нуля до профи</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 14px; color: var(--gray);">30% завершено</p>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-image">📱 UI/UX</div>
+                        <div class="course-content">
+                            <span class="course-category">Дизайн</span>
+                            <h3 class="course-title">Дизайн интерфейсов</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 20%"></div>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 14px; color: var(--gray);">20% завершено</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Дополнительные разделы (заглушки) -->
+            <section id="progress-section" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">Прогресс обучения</h2>
+                </div>
+                <p>Здесь будет отображаться детальная статистика вашего прогресса в обучении.</p>
+            </section>
+
+            <section id="recommendations-section" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">Рекомендации</h2>
+                </div>
+                <p>Персональные рекомендации курсов и материалов на основе ваших интересов и прогресса.</p>
+            </section>
+
+            <section id="settings-section" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">Настройки</h2>
+                </div>
+                <p>Расширенные настройки личного кабинета и параметров системы.</p>
+            </section>
+        </main>
+    </div>
+
+    <!-- Уведомление -->
+    <div class="notification" id="notification">
+        Изменения успешно сохранены! ✅
+    </div>
+
+    <script>
+        // Функция для переключения разделов
+        function showSection(sectionName) {
+            // Скрыть все секции
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Показать выбранную секцию
+            document.getElementById(sectionName + '-section').style.display = 'block';
+            
+            // Обновить активную ссылку в навигации
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Показать уведомление
+            showNotification('Раздел успешно переключен');
+        }
+
+        // Функция для переключения вкладок
+        function switchTab(tabGroup, tabId) {
+            // Найти все вкладки в группе
+            const tabs = document.querySelectorAll(`.${tabGroup.split('-')[0]} .tab`);
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Активировать выбранную вкладку
+            event.target.classList.add('active');
+            
+            // Скрыть все содержимое вкладок в группе
+            const tabContents = document.querySelectorAll(`#${tabGroup.split('-')[0]}-section .tab-content`);
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Показать выбранное содержимое
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Функция для показа уведомлений
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            // Анимация появления элементов
+            const elements = document.querySelectorAll('.stat-card, .content-section');
+            elements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Имитация загрузки данных
+            setTimeout(() => {
+                document.body.classList.remove('loading');
+            }, 1000);
+        });
+
+        // Добавляем стили для переключателей
+        const style = document.createElement('style');
+        style.textContent = `
+            .switch {
+                position: relative;
+                display: inline-block;
+                width: 44px;
+                height: 24px;
+            }
+            
+            .switch input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+            
+            .slider {
+                position: absolute;
+                cursor: pointer;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: var(--gray-light);
+                transition: .3s;
+                border-radius: 24px;
+            }
+            
+            .slider:before {
+                position: absolute;
+                content: "";
+                height: 18px;
+                width: 18px;
+                left: 3px;
+                bottom: 3px;
+                background-color: white;
+                transition: .3s;
+                border-radius: 50%;
+            }
+            
+            input:checked + .slider {
+                background-color: var(--primary);
+            }
+            
+            input:checked + .slider:before {
+                transform: translateX(20px);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
